@@ -12,8 +12,8 @@ COPY backend ./backend
 COPY HomeCreditProject/models ./HomeCreditProject/models
 COPY HomeCreditProject/artifacts ./HomeCreditProject/artifacts
 
-ENV PORT=8000
-EXPOSE 8000
+ENV PORT=7860
+EXPOSE 7860
 
-CMD ["sh", "-c", "uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port ${PORT:-7860}"]
 

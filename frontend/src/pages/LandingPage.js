@@ -3,6 +3,22 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, Scale, ShieldCheck, Cpu, ChevronDown, Globe, Linkedin, Facebook, Twitter, Youtube, HelpCircle, CreditCard, MapPin, Mail, Layers, BarChart3, Sparkles, } from "lucide-react";
 import { Navbar, Logo } from "../components/common/Navbar";
+// ─── GridMotion tile items (defined at module scope to avoid re-creation) ────
+// Finance / data / professional imagery from Unsplash — stable crop URLs.
+const HERO_GRID_ITEMS = [
+    "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=400&h=300&fit=crop&auto=format&q=70",
+    "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400&h=300&fit=crop&auto=format&q=70",
+    "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?w=400&h=300&fit=crop&auto=format&q=70",
+    "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=400&h=300&fit=crop&auto=format&q=70",
+    "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=400&h=300&fit=crop&auto=format&q=70",
+    "https://images.unsplash.com/photo-1563986768494-4dee2763ff3f?w=400&h=300&fit=crop&auto=format&q=70",
+    "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=400&h=300&fit=crop&auto=format&q=70",
+    "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400&h=300&fit=crop&auto=format&q=70",
+    "https://images.unsplash.com/photo-1664575197229-3bbebc281874?w=400&h=300&fit=crop&auto=format&q=70",
+    "https://images.unsplash.com/photo-1543286386-713bdd548da4?w=400&h=300&fit=crop&auto=format&q=70",
+    "https://images.unsplash.com/photo-1518186285589-2f7649de83e0?w=400&h=300&fit=crop&auto=format&q=70",
+    "https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?w=400&h=300&fit=crop&auto=format&q=70",
+];
 // ─── Design Tokens ───────────────────────────────────────────────────────────
 const THEME = {
     canvas: "#F3F0EE",

@@ -1,0 +1,102 @@
+/* ── GridMotion component styles ──────────────────────────────────── */
+
+.grid-motion-wrapper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* Clip rows that extend beyond the container boundaries */
+  contain: strict;
+}
+
+/* Rows container — stacks rows vertically, fills wrapper height */
+.grid-motion-rows {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  /* Slight rotation applied via inline style (angle prop) */
+  transform-origin: center center;
+}
+
+/* Single scrolling row */
+.grid-motion-row {
+  display: flex;
+  flex-shrink: 0;
+  flex: 1;
+  /* Gap between tiles applied via inline style */
+  will-change: transform;
+}
+
+/* Individual tile */
+.grid-motion-tile {
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+  /* border-radius and size applied via inline style */
+  background: transparent;
+}
+
+/* Image inside a tile */
+.grid-motion-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Grayscale toggled by JS via filter inline style */
+  transition: filter 0.3s ease;
+  /* Prevents dragging the image accidentally */
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+/* Text / JSX tile inner wrapper */
+.grid-motion-tile-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8px;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Spotlight overlay — sits above tiles, below the edge-fade */
+.grid-motion-spotlight {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  /* radial-gradient applied via inline style in JS */
+}
+
+/* Edge-fade overlay — fades left and right edges */
+.grid-motion-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  /* linear-gradient mask applied via inline style in JS */
+}
+
+/* Dim overlay — overall darkness multiplier */
+.grid-motion-dim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: rgba(0, 0, 0, 0);
+  /* opacity applied via inline style in JS */
+}
+
+/* ── Reduced-motion: freeze all row animations ──────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .grid-motion-row {
+    will-change: auto !important;
+    animation: none !important;
+  }
+}

@@ -9,6 +9,7 @@ COPY backend/requirements.txt ./backend/requirements.txt
 RUN pip install --no-cache-dir -r backend/requirements.txt
 
 COPY backend ./backend
+COPY HomeCreditProject/predict_model.py ./HomeCreditProject/predict_model.py
 COPY HomeCreditProject/models ./HomeCreditProject/models
 COPY HomeCreditProject/artifacts ./HomeCreditProject/artifacts
 

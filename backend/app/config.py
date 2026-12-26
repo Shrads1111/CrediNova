@@ -42,6 +42,7 @@ class Settings(BaseSettings):
     model_dir: Path = REPO_ROOT / "HomeCreditProject" / "models"
     artifacts_dir: Path = REPO_ROOT / "HomeCreditProject" / "artifacts"
     model_version: str = "lightgbm-homecredit-10fold-v1"
+    max_ml_folds: int | None = None
 
     @field_validator("cors_origins", mode="before")
     @classmethod

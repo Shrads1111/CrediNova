@@ -39,6 +39,7 @@ class MLService:
         pm.FEATURE_COLUMNS_FILE = str(Path(pm.ARTIFACTS_DIR) / "feature_columns.pkl")
         pm.FEATURE_MAP_FILE = str(Path(pm.ARTIFACTS_DIR) / "feature_name_map.json")
         pm.APPLICANTS_FILE = str(Path(pm.ARTIFACTS_DIR) / "demo_applicants.csv")
+        pm.MAX_FOLDS = self.settings.max_ml_folds
 
         # Reset module singleton so it reloads with our paths
         pm._predictor = None

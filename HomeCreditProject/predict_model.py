@@ -184,11 +184,12 @@ class HomeCreditPredictor:
         # ----------------------------------------------------
 
         self.applicants = pd.read_csv(
-            APPLICANTS_FILE
+            APPLICANTS_FILE,
+            usecols=["SK_ID_CURR"],
         )
 
         # ----------------------------------------------------
-        # Load all 10 LightGBM models
+        # Load LightGBM models (all 10 by default, or MAX_FOLDS if set for low-RAM hosts)
         # ----------------------------------------------------
 
         model_paths = sorted(
@@ -200,8 +201,20 @@ class HomeCreditPredictor:
             )
         )
 
-        if len(model_paths) != 10:
+        max_folds_cfg = globals().get("MAX_FOLDS")
+        if max_folds_cfg is None:
+            env_folds = os.getenv("MAX_ML_FOLDS", "").strip()
+            if env_folds:
+                max_folds_cfg = int(env_folds)
 
+        if max_folds_cfg is not None:
+            limit = max(1, int(max_folds_cfg))
+            if not model_paths:
+                raise FileNotFoundError(
+                    f"No fold models found in {MODEL_DIR}."
+                )
+            model_paths = model_paths[:limit]
+        elif len(model_paths) != 10:
             raise FileNotFoundError(
                 f"Expected 10 saved fold models "
                 f"in {MODEL_DIR}, "
@@ -209,6 +222,8 @@ class HomeCreditPredictor:
             )
 
         # Normalize CRLF→LF: Windows checkouts break LightGBM's text model parser.
+        import gc
+
         self.models = []
         for path in model_paths:
             with open(path, "rb") as model_file:
@@ -216,6 +231,8 @@ class HomeCreditPredictor:
             self.models.append(
                 lgb.Booster(model_str=raw.decode("utf-8"))
             )
+            del raw
+        gc.collect()
 
         # ----------------------------------------------------
         # Safety check

@@ -11,6 +11,8 @@ services:
         value: production
       - key: MODEL_VERSION
         value: lightgbm-homecredit-10fold-v1
+      - key: MAX_ML_FOLDS
+        value: "3"
       - key: MODEL_DIR
         value: ../HomeCreditProject/models
       - key: ARTIFACTS_DIR
